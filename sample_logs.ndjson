@@ -1,0 +1,12 @@
+{"timestamp":"2026-12-11T20:01:05Z","service_name":"gateway-api","endpoint":"/api/search","status_code":200,"latency_ms":112.4,"trace_id":"demo-001","message":"Request completed"}
+{"timestamp":"2026-12-11T20:02:13Z","service_name":"gateway-api","endpoint":"/api/search","status_code":200,"latency_ms":105.8,"trace_id":"demo-002","message":"Request completed"}
+{"timestamp":"2026-12-11T20:03:21Z","service_name":"gateway-api","endpoint":"/api/routes","status_code":200,"latency_ms":118.2,"trace_id":"demo-003","message":"Request completed"}
+{"timestamp":"2026-12-11T20:04:17Z","service_name":"gateway-api","endpoint":"/api/search","status_code":200,"latency_ms":109.6,"trace_id":"demo-004","message":"Request completed"}
+{"timestamp":"2026-12-11T20:05:08Z","service_name":"gateway-api","endpoint":"/api/search","status_code":200,"latency_ms":120.1,"trace_id":"demo-005","message":"Request completed"}
+{"timestamp":"2026-12-11T20:06:33Z","service_name":"gateway-api","endpoint":"/api/search","status_code":503,"latency_ms":1460.0,"trace_id":"demo-006","message":"Upstream timeout"}
+{"timestamp":"2026-12-11T20:06:41Z","service_name":"gateway-api","endpoint":"/api/routes","status_code":500,"latency_ms":1390.0,"trace_id":"demo-007","message":"Upstream unavailable"}
+{"timestamp":"2026-12-11T20:01:18Z","service_name":"auth-service","endpoint":"/api/auth/login","status_code":200,"latency_ms":48.5,"trace_id":"demo-008","message":"Login completed"}
+{"timestamp":"2026-12-11T20:02:31Z","service_name":"auth-service","endpoint":"/api/auth/login","status_code":200,"latency_ms":52.1,"trace_id":"demo-009","message":"Login completed"}
+{"timestamp":"2026-12-11T20:03:44Z","service_name":"auth-service","endpoint":"/api/auth/refresh","status_code":401,"latency_ms":31.2,"trace_id":"demo-010","message":"Invalid refresh token"}
+{"timestamp":"2026-12-11T20:04:11Z","service_name":"geocoding-service","endpoint":"/v1/geocode","status_code":200,"latency_ms":87.3,"trace_id":"demo-011","message":"Geocode completed"}
+{"timestamp":"2026-12-11T20:05:52Z","service_name":"billing-worker","endpoint":"/jobs/invoice","status_code":201,"latency_ms":230.7,"trace_id":"demo-012","message":"Invoice processed"}
