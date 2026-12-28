@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Activity, LoaderCircle, RadioTower, RefreshCw, Zap } from "lucide-react";
+import { Activity, LoaderCircle, LogOut, RadioTower, RefreshCw, Zap } from "lucide-react";
 import { api } from "./api/client";
+import { useAuth } from "./auth/AuthProvider";
 import { Explorer } from "./components/Explorer";
 import { KpiCards } from "./components/KpiCards";
 import { LatencyChart } from "./components/LatencyChart";
@@ -13,6 +14,7 @@ const emptySummary: AnalyticsSummary = {
 };
 
 export default function App() {
+  const { username, logout } = useAuth();
   const [summary, setSummary] = useState(emptySummary);
   const [anomalies, setAnomalies] = useState<Anomaly[]>([]);
   const [logs, setLogs] = useState<LogRecord[]>([]);
@@ -87,6 +89,8 @@ export default function App() {
             <UploadDropzone onUpload={upload} busy={uploading} />
             <button onClick={() => void simulate()} disabled={busy} className="button-primary"><Zap size={15} /> Simulate traffic spike</button>
             <button title="Refresh dashboard" onClick={() => void refresh()} disabled={busy} className="button-secondary"><RefreshCw size={15} className={busy ? "animate-spin" : ""} /></button>
+            <span className="px-2 text-xs text-muted">{username}</span>
+            <button onClick={logout} className="button-secondary" title="Sign out"><LogOut size={15} /></button>
           </div>
         </div>
       </header>

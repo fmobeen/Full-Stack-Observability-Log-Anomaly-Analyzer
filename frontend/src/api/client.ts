@@ -1,7 +1,11 @@
 import type { AnalyticsSummary, Anomaly, LogRecord } from "../types/log";
+import { getAccessToken } from "../auth/keycloak";
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(url, init);
+  const accessToken = await getAccessToken();
+  const headers = new Headers(init?.headers);
+  headers.set("Authorization", `Bearer ${accessToken}`);
+  const response = await fetch(url, { ...init, headers });
   if (!response.ok) {
     const body = await response.json().catch(() => null) as { detail?: unknown } | null;
     const detail = typeof body?.detail === "string" ? body.detail : response.statusText;
