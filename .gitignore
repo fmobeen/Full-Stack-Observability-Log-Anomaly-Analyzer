@@ -1,5 +1,6 @@
 .DS_Store
 .github/modernize/.runtime/
+target/
 
 # Node
 node_modules/

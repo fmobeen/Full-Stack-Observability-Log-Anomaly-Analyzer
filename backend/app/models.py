@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from typing import Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -14,6 +15,7 @@ class LogRecord(BaseModel):
     latency_ms: float = Field(ge=0, le=3_600_000)
     trace_id: str = Field(min_length=1, max_length=128)
     message: str = Field(default="", max_length=4000)
+    event_id: UUID | None = None
 
     @field_validator("timestamp")
     @classmethod

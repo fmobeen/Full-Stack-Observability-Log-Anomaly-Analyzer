@@ -1,0 +1,58 @@
+spring:
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/observability}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/observability}
+    username: ${SPRING_DATASOURCE_USERNAME:observability}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: log-analyzer-consumers
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+    listener:
+      ack-mode: record
+      concurrency: ${KAFKA_CONSUMER_CONCURRENCY:4}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http:
+          server:
+            requests: true
+
+app:
+  security:
+    issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/log-analyzer}
+    jwk-set-uri: ${KEYCLOAK_JWKS_URI:http://localhost:8180/realms/log-analyzer/protocol/openid-connect/certs}
+    audience: ${JWT_AUDIENCE:log-analyzer-api}
+  metrics:
+    kafka-lag-interval-ms: ${KAFKA_LAG_METRICS_INTERVAL_MS:15000}
+    kafka-lag-initial-delay-ms: ${KAFKA_LAG_METRICS_INITIAL_DELAY_MS:10000}
+  kafka:
+    topic: ${KAFKA_LOG_TOPIC:log-events}
+    dead-letter-topic: ${KAFKA_LOG_DLT_TOPIC:log-events.DLT}
+    partitions: ${KAFKA_TOPIC_PARTITIONS:4}
+    retries: ${KAFKA_RETRY_MAX:3}
+    retry-interval-ms: ${KAFKA_RETRY_INTERVAL_MS:1000}
+    publish-timeout-ms: ${KAFKA_PUBLISH_TIMEOUT_MS:10000}
+    processing-timeout-ms: ${INGESTION_PROCESSING_TIMEOUT_MS:20000}
+    poll-interval-ms: ${MONGO_POLL_INTERVAL_MS:50}
