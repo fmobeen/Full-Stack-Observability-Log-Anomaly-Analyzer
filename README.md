@@ -33,6 +33,26 @@ flowchart LR
 
 The React app authenticates with Keycloak using Authorization Code + PKCE. FastAPI validates the token signature, issuer, expiration, and `log-analyzer-api` audience, then forwards the same bearer token to the Spring resource server. Raw logs remain in MongoDB; Python remains authoritative for anomaly detection, while alert findings are stored in PostgreSQL. Redis caches frequent dashboard reads. Kafka handles ingestion and concurrent event processing.
 
+## Tech stack
+
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Recharts, Nginx
+- **API and analysis:** Python, FastAPI, pandas, NumPy
+- **Ingestion:** Java 21, Spring Boot 4.2.1, Apache Kafka
+- **Data:** MongoDB 7, PostgreSQL 17, Redis 7
+- **Auth and operations:** Keycloak, Prometheus, Grafana, Docker Compose, GitHub Actions, k6
+
+## Project structure
+
+```text
+backend/             FastAPI service, anomaly detection and Python tests
+ingestion-service/   Spring Boot ingestion API, Kafka consumers and alert history
+frontend/            React dashboard
+keycloak/            local realm import
+observability/       Prometheus and Grafana configuration
+k6/                  dashboard load test
+docs/screenshots/    images used below
+```
+
 ## Run locally with Docker
 
 Prerequisite: Docker Engine/Desktop with the Compose plugin.
@@ -110,6 +130,7 @@ Interactive OpenAPI documentation is served at `/docs`.
 | Method | Path | Purpose |
 |---|---|---|
 | `GET` | `/health` | Liveness check |
+| `GET` | `/metrics` | Prometheus metrics |
 | `POST` | `/api/logs/upload` | Multipart upload with field `file`, `.json` or `.ndjson` |
 | `POST` | `/api/logs/simulate` | Generate events and insert them |
 | `GET` | `/api/logs?service_name=...&limit=100` | Retrieve newest logs (`limit`: 1–1000) |
@@ -188,6 +209,8 @@ On this local workload, the warm Redis cache reduced aggregate HTTP P95 by 98.9%
 |---|---|---|
 | `MONGODB_URL` | `mongodb://localhost:27017` | MongoDB connection string |
 | `MONGODB_DATABASE` | `observability` | Database name |
+| `INGESTION_SERVICE_URL` | `http://localhost:8080` | Spring ingestion service address |
+| `REDIS_URL` | `redis://localhost:6379/0` | Dashboard cache address |
 | `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed browser origins |
 | `KEYCLOAK_ADMIN_PASSWORD` | Required | Local Keycloak bootstrap password; set only in ignored `.env` or runtime environment |
 | `KEYCLOAK_ISSUER_URI` | `http://localhost:8180/realms/log-analyzer` | Expected JWT issuer |
